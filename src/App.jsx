@@ -16,8 +16,10 @@ function App() {
       type: "House",
       location: "Kolar Road, Bhopal",
       price: "₹85 Lakh",
-      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700",
-      description: "Explore this residential property at Kolar Road, Bhopal. Contact Pawar Associate for complete details."
+      image:
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700",
+      description:
+        "Explore this residential property at Kolar Road, Bhopal. Contact Pawar Associate for complete details."
     },
     {
       id: 2,
@@ -25,8 +27,10 @@ function App() {
       type: "Plot",
       location: "Ayodhya Bypass, Bhopal",
       price: "₹32 Lakh",
-      image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700",
-      description: "Explore this residential plot at Ayodhya Bypass, Bhopal. Contact us for availability and more information."
+      image:
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700",
+      description:
+        "Explore this residential plot at Ayodhya Bypass, Bhopal. Contact us for availability and more information."
     },
     {
       id: 3,
@@ -34,8 +38,10 @@ function App() {
       type: "Flat",
       location: "MP Nagar, Bhopal",
       price: "₹58 Lakh",
-      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700",
-      description: "Explore this flat at MP Nagar, Bhopal. Contact Pawar Associate for property details."
+      image:
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700",
+      description:
+        "Explore this flat at MP Nagar, Bhopal. Contact Pawar Associate for property details."
     },
     {
       id: 4,
@@ -43,8 +49,30 @@ function App() {
       type: "Commercial",
       location: "Arera Colony, Bhopal",
       price: "Contact Us",
-      image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700",
-      description: "Explore this commercial property at Arera Colony, Bhopal. Contact us for pricing and availability."
+      image:
+        "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700",
+      description:
+        "Explore this commercial property at Arera Colony, Bhopal. Contact us for pricing and availability."
+    },
+    {
+      id: 5,
+      name: "Premium 2BHK Duplex House",
+      type: "House",
+      location: "Neelbad, Bhopal",
+      price: "₹53 Lakh",
+      image: "/images/neelbad-house.png",
+      area: "600 Sq. Ft.",
+      size: "20 × 30",
+      facing: "South Facing",
+      description:
+        "Beautiful 2BHK Duplex House in a fully developed colony with a covered campus. Located near Neelbad Chouraha, Bhopal.",
+      features: [
+        "2 BHK Duplex",
+        "South Facing",
+        "600 Sq. Ft.",
+        "Fully Developed Colony",
+        "Covered Campus"
+      ]
     }
   ];
 
@@ -66,12 +94,11 @@ function App() {
       {/* NAVBAR */}
       <header className="navbar">
         <div className="logo">
-       <img
-       src="/logo.png"
-        alt="Pawar Associate Real Estate Bhopal"
-       />
-       </div>
-        
+          <img
+            src="/logo.png"
+            alt="Pawar Associate Real Estate Bhopal"
+          />
+        </div>
 
         <nav>
           <a href="#home">Home</a>
@@ -139,6 +166,8 @@ function App() {
 
                 <p>📍 {p.location}</p>
 
+                {p.area && <p>📐 {p.area}</p>}
+
                 <h3 className="price">{p.price}</h3>
 
                 <div className="property-actions">
@@ -199,7 +228,27 @@ function App() {
 
               <h3>{selectedProperty.price}</h3>
 
+              {selectedProperty.size && (
+                <p>📐 Plot Size: {selectedProperty.size}</p>
+              )}
+
+              {selectedProperty.area && (
+                <p>Area: {selectedProperty.area}</p>
+              )}
+
+              {selectedProperty.facing && (
+                <p>Facing: {selectedProperty.facing}</p>
+              )}
+
               <p>{selectedProperty.description}</p>
+
+              {selectedProperty.features && (
+                <ul>
+                  {selectedProperty.features.map((feature, index) => (
+                    <li key={index}>{feature}</li>
+                  ))}
+                </ul>
+              )}
 
               <a
                 href={getWhatsAppLink(selectedProperty)}
@@ -233,7 +282,9 @@ function App() {
         <p>Contact Pawar Associate today.</p>
 
         <a
-          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello Pawar Associate, I want to know more about your properties.")}`}
+          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+            "Hello Pawar Associate, I want to know more about your properties."
+          )}`}
           target="_blank"
           rel="noreferrer"
         >
